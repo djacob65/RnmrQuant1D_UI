@@ -302,7 +302,7 @@ output$outQuant <- renderPrint({
 		rq1d$ADJUST_IDENT <<- gv$adjust_ident
 
 		# Initialize the cluster then launch the processing
-		rv$process_job <- submit_rq1d_proc(rq1d, gv, 'quant')
+		rv$process_job <- submit_rq1d_proc(rq1d, gv, 'quant', isolate({input$quantreset}))
 		break
 	}
 })
@@ -340,12 +340,22 @@ observeEvent(input$quantStop, {
 	rv$endproc <- TRUE
 	shinyjs::enable("quantReset")
 	files <- list.files(rq1d$RDATADIR, pattern="\\.RData$", full.names = FALSE)
-	rq1d$SAMPLES <<- rq1d$SAMPLES[rq1d$SAMPLES[,2] %in% gsub('.RData','',files), ]
+	rq1d$SAMPLES <<- rq1d$SAMPLES[ paste0(rq1d$SAMPLES[,1],'-',rq1d$SAMPLES[,3]) %in% gsub('.RData','',files), ]
 	rq1d$quantpars <<- list(cmpdlist=gv$compounds, zones=gv$zones, ncpu=gv$ncpu, 
 			tottime=as.numeric(Sys.time()-start.time, units="secs"))
 	rq1d$res$proctype <<- 'quantification'
 	rq1d$get_spectra_data()
 })
+
+##---------------
+## Output: conditional value for RESET checkbox
+##---------------
+output$quantstop <- reactive({
+	if (input$quantStop) return(1)
+	return(0)
+})
+outputOptions(output, 'quantstop', suspendWhenHidden=FALSE)
+outputOptions(output, 'quantstop', priority=20)
 
 
 ##---------------

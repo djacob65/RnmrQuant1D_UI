@@ -371,6 +371,9 @@ ui <- fluidPage(
 								bsButton("quantButton", label = "Launch Quantification", style="info", icon = icon("rocket")),
 								bsButton("quantStop", label = "Stop", style="danger", icon = icon("circle-stop"))
 							)
+						),
+						conditionalPanel(condition="output.quantstop==1",
+							checkboxInput("quantreset", "Reset", TRUE)
 						)
 					),
 					column(12, tags$br(), bsAlert("AlertQuant")),

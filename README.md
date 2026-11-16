@@ -12,6 +12,7 @@ This <a href="https://shiny.posit.co/r/getstarted/" target="_blank">R Shiny</a> 
 
 </div>
 
+Visit the [Wiki](https://github.com/djacob65/RnmrQuant1D_UI/wiki) page for a detailed tutorial
 
 ## Installation
 

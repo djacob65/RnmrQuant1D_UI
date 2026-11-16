@@ -46,8 +46,8 @@ gparamsModal <- function()
 						tags$br(),
 						checkboxInput('adjust_ident', 'Adjustment after identification',  gv$adjust_ident),
 						tags$br(),
-						tags$br(),
-						tags$br(),
+						tags$strong("FWHM max for TSP/TMSP/DSS"),
+						numericInput("TSPwidthMax", NULL, gv$TSPwidthMax, min = 0.1, max = 5, step=1),
 						tags$br(),
 						tags$br(),
 						bsButton("okgparams", label = "Save", style="info", icon = icon("gear")),
@@ -127,6 +127,7 @@ gparamsModal <- function()
 observeEvent(input$okgparams, {
 	gv$max_ncpu <<- min(input$max_ncpu,parallel::detectCores())
 	gv$affinity <<- input$affinity
+	gv$TSPwidthMax <<- input$TSPwidthMax
 	gv$adjust_ident <<- input$adjust_ident
 	gv$fac_dilution <<- input$fac_dilution
 	SAMPLEtype <<- input$SAMPLEtype

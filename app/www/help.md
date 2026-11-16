@@ -37,6 +37,8 @@ The figure below shows the **complete workflow for absolute quantification of co
 
 <a href="images/workflow.png" target = "_blank"><img src="images/workflow.png" width = 650></img></a>
 
+Visit the <a href="https://github.com/djacob65/RnmrQuant1D_UI/wiki" target="_blank">Wiki</a> page for a detailed tutorial
+
 The approach is based on
 
 * an internal peak peaking followed by a deconvolution, also called _peak fitting_.
@@ -45,7 +47,7 @@ The approach is based on
 
 <br>
 
-See <a href="https://github.com/djacob65/RnmrQuant1D/wiki" target="_blank">Tutorial</a> for more details :
+See the <a href="https://github.com/djacob65/RnmrQuant1D/wiki" target="_blank">Technical Tutorial</a> for more details :
 * on using the RnmrQuant1D package,
 * preparing spectral data, sample metadata, quantification and calibration profiles.
 

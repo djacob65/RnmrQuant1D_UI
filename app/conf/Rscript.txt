@@ -15,6 +15,7 @@ gp <- list(
 	plotTrueSpec = FALSE,
 	plotzones = FALSE,
 	plotresidus = FALSE,
+	plotBL = FALSE,
 	tags = 'none', # none, peak, id, name
 	showgrid = TRUE,
 	legendhoriz = TRUE,

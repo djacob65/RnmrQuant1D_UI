@@ -27,6 +27,7 @@ server <- function(input, output, session)
 		samples = NULL,              # the sample matrix
 		fac_dilution = DIL_FAC,      # Default dilution factor value
 		adjust_ident = ADJUST_IDENT, # Adjustment after identification
+		TSPwidthMax = TSPFWHMMAX,    # FWHM max for TSP/TMSP/DSS
 		hasQCQS = FALSE,             # TRUE if QC/QS spectra are provided
 		PROFILE = NULL,              # file name of the quantification profile
 		STDS_FILE =NULL,             # file name of the calibration profile

@@ -162,6 +162,7 @@ output$fileProcessed <- reactive({
 		rq1d <<- RnmrQuant1D$new(gv$Vendor)
 		priv <<- rq1d$.__enclos_env__$private
 		rq1d$RAWDIR <<- gv$outDir
+		rq1d$TSPwidthMax <<- gv$TSPwidthMax
 		gv$hasQCQS  <<- FALSE
 		rq1d$TYPE <<- '-'
 

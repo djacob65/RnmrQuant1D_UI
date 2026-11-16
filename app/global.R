@@ -67,6 +67,9 @@ CORES <- ifelse(!is.null(conf$CORES), conf$CORES, 0)
 # Set affinity
 AFFINITY <- ifelse(!is.null(conf$AFFINITY), conf$AFFINITY, 0)
 
+# Set FWHM max for TSP/TMSP/DSS
+TSPFWHMMAX <- 1
+
 # Rscript
 RSCRIPT <- ifelse(!is.null(conf$RSCRIPT), conf$RSCRIPT, '')
 if (nchar(RSCRIPT)==0) {
