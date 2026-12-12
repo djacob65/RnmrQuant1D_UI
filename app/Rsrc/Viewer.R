@@ -171,6 +171,7 @@ get_peaks <- function() {
 	peaks <- infolist()$peaks
 	peaks <- cbind(rownames(peaks), peaks)
 	colnames(peaks)[1] <- 'Peak id'
+	peaks[,5] <- 2*peaks[,5]*rq1d$specList[[1]]$acq$SFO1
 	peaks
 }
 
@@ -229,7 +230,7 @@ output$outProfile <- renderDT({
 	M[,6] <- sapply(M[,6], function(x) gsub(',', ', ',x))
 	rownames(M) <- NULL
 	colnames(M) <- c('Compound','Pattern','Params1','Params2','Params3','Calibration','snrmin')
-	rq1d$displayTable(M)
+	rq1d$displayTable(M,nbdec=3)
 })
 
 

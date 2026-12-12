@@ -345,6 +345,7 @@ observeEvent(input$quantStop, {
 			tottime=as.numeric(Sys.time()-start.time, units="secs"))
 	rq1d$res$proctype <<- 'quantification'
 	rq1d$get_spectra_data()
+	#saveRDS(rq1d, file=file.path(gv$outDir,'rq1d.rds'))
 })
 
 ##---------------
