@@ -46,7 +46,7 @@ observeEvent( c(rv$samples, rv$endproc), {
 	names(v_options) <- v_options
 	updateSelectInput(session, "selcmpds", choices = v_options, selected=v_options)
 	samples <-rq1d$SAMPLES
-	v_options <- samples[,2]
+	v_options <- sort(samples[,2])
 	names(v_options) <- v_options
 	updateSelectInput(session, "selsamples", choices = v_options, selected=v_options)
 })
